@@ -1,0 +1,997 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ==========================================================================
+   Theme: Amber Hearth by @serafimcloud (https://21st.dev/@serafimcloud/themes/amber-hearth)
+   :root is the light version and .dark the dark one. The app is dark: index.html sets
+   class="dark" on <html>. The landing page has its own colors in landing.css.
+   ========================================================================== */
+
+:root {
+  --card: #ffffff;
+  --ring: #d87943;
+  --input: #e5e7eb;
+  --muted: #f3f4f6;
+  --accent: #eeeeee;
+  --border: #e5e7eb;
+  --radius: 0.75rem;
+  --chart-1: #5f8787;
+  --chart-2: #e78a53;
+  --chart-3: #fbcb97;
+  --chart-4: #888888;
+  --chart-5: #999999;
+  --popover: #ffffff;
+  --primary: #d87943;
+  --sidebar: #f3f4f6;
+  --spacing: 0.25rem;
+  --font-mono: JetBrains Mono, ui-monospace, monospace;
+  --font-sans: Outfit, ui-sans-serif, sans-serif, system-ui;
+  --secondary: #527575;
+  --background: #ffffff;
+  --font-serif: Merriweather, ui-serif, serif;
+  --foreground: #111827;
+  --destructive: #ef4444;
+  --shadow-blur: 4px;
+  --shadow-color: #000000;
+  --sidebar-ring: #d87943;
+  --shadow-spread: 0px;
+  --letter-spacing: 0rem;
+  --shadow-opacity: 0.05;
+  --sidebar-accent: #ffffff;
+  --sidebar-border: #e5e7eb;
+  --card-foreground: #111827;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 1px;
+  --sidebar-primary: #d87943;
+  --muted-foreground: #6b7280;
+  --accent-foreground: #111827;
+  --popover-foreground: #111827;
+  --primary-foreground: #ffffff;
+  --sidebar-foreground: #111827;
+  --secondary-foreground: #ffffff;
+  --destructive-foreground: #fafafa;
+  --sidebar-accent-foreground: #111827;
+  --sidebar-primary-foreground: #ffffff;
+}
+
+.dark {
+  --card: #121212;
+  --ring: #e78a53;
+  --input: #222222;
+  --muted: #222222;
+  --accent: #333333;
+  --border: #222222;
+  --radius: 0.75rem;
+  --chart-1: #5f8787;
+  --chart-2: #e78a53;
+  --chart-3: #fbcb97;
+  --chart-4: #888888;
+  --chart-5: #5c5c5c; /* theme: #999999, too close to chart-4 to tell apart */
+  --popover: #121113;
+  --primary: #e78a53;
+  --sidebar: #121212;
+  --spacing: 0.25rem;
+  --font-mono: JetBrains Mono, ui-monospace, monospace;
+  --font-sans: Outfit, ui-sans-serif, sans-serif, system-ui;
+  --secondary: #5f8787;
+  --background: #121113;
+  --font-serif: Merriweather, ui-serif, serif;
+  --foreground: #c1c1c1;
+  --destructive: #ef4444; /* theme: #5f8787 (teal), kept red so delete and expense actions stand out */
+  --shadow-blur: 4px;
+  --shadow-color: #000000;
+  --sidebar-ring: #e78a53;
+  --shadow-spread: 0px;
+  --letter-spacing: 0rem;
+  --shadow-opacity: 0.05;
+  --sidebar-accent: #333333;
+  --sidebar-border: #222222;
+  --card-foreground: #c1c1c1;
+  --shadow-offset-x: 0px;
+  --shadow-offset-y: 1px;
+  --sidebar-primary: #e78a53;
+  --muted-foreground: #888888;
+  --accent-foreground: #c1c1c1;
+  --popover-foreground: #c1c1c1;
+  --primary-foreground: #121113;
+  --sidebar-foreground: #c1c1c1;
+  --secondary-foreground: #121113;
+  --destructive-foreground: #fafafa; /* theme: #121113 */
+  --sidebar-accent-foreground: #c1c1c1;
+  --sidebar-primary-foreground: #121113;
+}
+
+/* ==========================================================================
+   App tokens, built from the theme above
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg-app: var(--background);
+  --bg-surface: var(--sidebar);
+  --bg-surface-elevated: var(--muted);
+  --bg-surface-card: var(--card);
+  --bg-surface-hover: var(--accent);
+  --bg-glass: color-mix(in srgb, var(--background) 80%, transparent);
+  --bg-glass-card: var(--card);
+  --bg-input: var(--background);
+
+  /* Brand */
+  --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--foreground));
+  --primary-subtle: color-mix(in srgb, var(--primary) 12%, transparent);
+  --primary-text: var(--primary-foreground);
+
+  /* Money colors: the theme has none, so income stays green and expenses use its light-mode red */
+  --income: #10b981;
+  --income-hover: #047857;
+  --income-subtle: color-mix(in srgb, var(--income) 12%, transparent);
+  --income-text: #34d399;
+
+  --expense: var(--destructive);
+  --expense-hover: #dc2626;
+  --expense-subtle: color-mix(in srgb, var(--expense) 12%, transparent);
+  --expense-text: #f87171;
+
+  /* Budget near its limit: yellow, to stay apart from the orange primary */
+  --warning: #eab308;
+  --warning-subtle: color-mix(in srgb, var(--warning) 12%, transparent);
+  --warning-text: #facc15;
+
+  --info: var(--secondary);
+  --info-subtle: color-mix(in srgb, var(--info) 18%, transparent);
+  --info-text: color-mix(in srgb, var(--info) 60%, var(--foreground));
+
+  /* Text Colors */
+  --text-primary: var(--foreground);
+  --text-secondary: var(--muted-foreground);
+  --text-tertiary: var(--muted-foreground);
+  --text-muted: var(--muted-foreground);
+
+  /* Borders & Dividers */
+  --border-subtle: var(--border);
+  --border-medium: color-mix(in srgb, var(--border) 85%, var(--foreground));
+  --border-strong: color-mix(in srgb, var(--border) 70%, var(--foreground));
+
+  /* Shadows & Elevations */
+  --shadow-tint: color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+  --shadow-sm: var(--shadow-offset-x) var(--shadow-offset-y) var(--shadow-blur) var(--shadow-spread) var(--shadow-tint);
+  --shadow-md: var(--shadow-sm), 0 2px 4px -1px var(--shadow-tint);
+  --shadow-lg: var(--shadow-sm), 0 4px 6px -1px var(--shadow-tint);
+  --shadow-xl: var(--shadow-sm), 0 8px 10px -1px var(--shadow-tint);
+
+  /* Corner Radii */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================================================
+   Base & Reset Styles
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Custom Scrollbar (app screens only; the landing page keeps the browser default) */
+html:not(.finch-page)::-webkit-scrollbar,
+html:not(.finch-page) ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+html:not(.finch-page)::-webkit-scrollbar-track,
+html:not(.finch-page) ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html:not(.finch-page)::-webkit-scrollbar-thumb,
+html:not(.finch-page) ::-webkit-scrollbar-thumb {
+  background: var(--border-medium);
+  border-radius: var(--radius-full);
+}
+
+html:not(.finch-page)::-webkit-scrollbar-thumb:hover,
+html:not(.finch-page) ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.25rem; }
+h4 { font-size: 1.1rem; }
+
+p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   Button System
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  text-decoration: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--primary-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-surface-hover);
+  border-color: var(--border-strong);
+  color: var(--accent-foreground);
+}
+
+.btn-income {
+  background: var(--income-hover);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-income:hover:not(:disabled) {
+  background: #065f46;
+  transform: translateY(-1px);
+}
+
+.btn-expense {
+  background: var(--expense-hover);
+  color: #ffffff;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-expense:hover:not(:disabled) {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-surface-elevated);
+  color: var(--text-primary);
+}
+
+.btn-outline {
+  background: transparent;
+  border-color: var(--border-medium);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--bg-surface-elevated);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.8rem;
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  padding: 0.85rem 1.6rem;
+  font-size: 1rem;
+  border-radius: var(--radius-lg);
+}
+
+.btn-icon {
+  padding: 0.55rem;
+  border-radius: var(--radius-md);
+}
+
+/* Interactive hover button (components/ui/interactive-hover-button.jsx): the dot grows to fill
+   the button while the label slides out and a copy with an arrow slides in. The selectors are
+   specific enough to survive the landing page's reset; that page sets its own colors and sizes. */
+:is(button, a).ihb {
+  --ihb-fill: var(--primary);
+  --ihb-on: var(--primary-foreground);
+  --ihb-dot: 8px;
+  --ihb-dot-left: 1rem;
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.65rem 1.4rem 0.65rem 2.1rem;
+  background: var(--bg-app);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-full);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+:is(button, a).ihb-expense { --ihb-fill: var(--expense-hover); --ihb-on: #ffffff; }
+:is(button, a).ihb-income { --ihb-fill: var(--income-hover); --ihb-on: #ffffff; }
+:is(button, a).ihb-neutral { --ihb-fill: var(--muted-foreground); --ihb-on: var(--background); }
+
+:is(button, a).ihb-sm {
+  --ihb-dot: 6px;
+  --ihb-dot-left: 0.8rem;
+  padding: 0.45rem 1.1rem 0.45rem 1.65rem;
+  font-size: 0.8rem;
+}
+
+:is(button, a).ihb:focus-visible {
+  outline: 2px solid var(--ihb-fill);
+  outline-offset: 2px;
+}
+
+:is(button, a).ihb:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ihb .ihb-label,
+.ihb .ihb-hover,
+.ihb .ihb-dot {
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ihb .ihb-label {
+  display: inline-block;
+}
+
+.ihb .ihb-dot {
+  position: absolute;
+  left: var(--ihb-dot-left);
+  top: calc(50% - var(--ihb-dot) / 2);
+  width: var(--ihb-dot);
+  height: var(--ihb-dot);
+  border-radius: 8px;
+  background: var(--ihb-fill);
+}
+
+.ihb .ihb-hover {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--ihb-on);
+  opacity: 0;
+  transform: translateX(3rem);
+}
+
+@media (hover: hover) {
+  .ihb:hover:not(:disabled, .busy) .ihb-label {
+    opacity: 0;
+    transform: translateX(3rem);
+  }
+
+  .ihb:hover:not(:disabled, .busy) .ihb-dot {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform: scale(1.8);
+  }
+
+  .ihb:hover:not(:disabled, .busy) .ihb-hover {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ihb .ihb-label,
+  .ihb .ihb-hover,
+  .ihb .ihb-dot {
+    transition: none;
+  }
+}
+
+/* Piggy logo (components/common/PiggyLogo.jsx): on hover it hops, wags its tail and catches a
+   coin. Same animation as .pgl in landing.css, which only applies to the landing page. */
+.piggy {
+  overflow: visible;
+  transform-origin: 50% 100%;
+}
+
+.piggy-tail {
+  transform-box: fill-box;
+  transform-origin: 100% 70%;
+}
+
+.piggy-coin {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(a:hover, a:focus-visible) > .piggy {
+    animation: piggy-hop 0.75s cubic-bezier(0.3, 1.4, 0.5, 1);
+  }
+
+  :is(a:hover, a:focus-visible) > .piggy .piggy-tail {
+    animation: piggy-wag 0.3s ease-in-out 3;
+  }
+
+  :is(a:hover, a:focus-visible) > .piggy .piggy-coin {
+    animation: piggy-coin 0.6s ease-in;
+  }
+}
+
+@keyframes piggy-hop {
+  30% { transform: translateY(-4px) scale(0.94, 1.08); }
+  60% { transform: translateY(0) scale(1.08, 0.9); }
+}
+
+@keyframes piggy-wag {
+  50% { transform: rotate(-26deg); }
+}
+
+@keyframes piggy-coin {
+  0% { opacity: 1; transform: translateY(-90px); }
+  75% { opacity: 1; transform: translateY(40px); }
+  100% { opacity: 0; transform: translateY(60px); }
+}
+
+/* ==========================================================================
+   Card System & Glassmorphism
+   ========================================================================== */
+
+.card {
+  background-color: var(--bg-surface-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-base), box-shadow var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.card-glass {
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+}
+
+.card-interactive {
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  transition: all var(--transition-base);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-subtitle {
+  font-size: 0.825rem;
+  color: var(--text-tertiary);
+  margin-top: 0.2rem;
+}
+
+/* KPI / Metric Cards */
+.metric-card {
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.35rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+  transition: all var(--transition-base);
+}
+
+.metric-card:hover {
+  border-color: var(--border-medium);
+  box-shadow: var(--shadow-md);
+}
+
+.metric-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.metric-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.metric-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-value {
+  font-family: var(--font-sans);
+  font-size: 1.85rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.metric-trend {
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* ==========================================================================
+   Form Controls
+   ========================================================================== */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.form-label,
+.input-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.form-input,
+.input-field,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.925rem;
+  outline: none;
+  transition: all var(--transition-base);
+}
+
+.form-input::placeholder,
+.input-field::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:focus,
+.input-field:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-subtle);
+  background-color: var(--bg-surface);
+}
+
+.form-input:hover:not(:focus),
+.input-field:hover:not(:focus),
+.form-select:hover:not(:focus),
+.form-textarea:hover:not(:focus) {
+  border-color: var(--border-medium);
+}
+
+.form-input.has-error {
+  border-color: var(--expense);
+  box-shadow: 0 0 0 3px var(--expense-subtle);
+}
+
+.form-error {
+  font-size: 0.775rem;
+  color: var(--expense-text);
+  margin-top: 0.25rem;
+}
+
+.form-hint {
+  font-size: 0.775rem;
+  color: var(--text-tertiary);
+}
+
+/* ==========================================================================
+   Badges & Status Chips
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.02em;
+}
+
+.badge-income {
+  background: var(--income-subtle);
+  color: var(--income-text);
+  border: 1px solid color-mix(in srgb, var(--income) 25%, transparent);
+}
+
+.badge-expense {
+  background: var(--expense-subtle);
+  color: var(--expense-text);
+  border: 1px solid color-mix(in srgb, var(--expense) 25%, transparent);
+}
+
+.badge-warning {
+  background: var(--warning-subtle);
+  color: var(--warning-text);
+  border: 1px solid color-mix(in srgb, var(--warning) 25%, transparent);
+}
+
+.badge-info {
+  background: var(--info-subtle);
+  color: var(--info-text);
+  border: 1px solid color-mix(in srgb, var(--info) 25%, transparent);
+}
+
+.badge-primary {
+  background: var(--primary-subtle);
+  color: var(--primary);
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
+}
+
+.badge-neutral {
+  background: var(--bg-surface-elevated);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   Progress Trackers (Budgets)
+   ========================================================================== */
+
+.progress-track {
+  width: 100%;
+  height: 8px;
+  background-color: var(--bg-surface-elevated);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--transition-smooth), background-color var(--transition-base);
+}
+
+.progress-bar-income {
+  background: var(--income);
+}
+
+.progress-bar-warning {
+  background: var(--warning);
+}
+
+.progress-bar-danger {
+  background: var(--expense);
+}
+
+.progress-bar-primary {
+  background: var(--primary);
+}
+
+/* ==========================================================================
+   Table Component
+   ========================================================================== */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-card);
+}
+
+.table-modern {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.table-modern th {
+  padding: 0.9rem 1.15rem;
+  font-size: 0.775rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  background-color: color-mix(in srgb, var(--muted) 50%, transparent);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.table-modern td {
+  padding: 1rem 1.15rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.table-modern tr:last-child td {
+  border-bottom: none;
+}
+
+.table-modern tr:hover td {
+  background-color: color-mix(in srgb, var(--muted) 50%, transparent);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Modal Dialogs & Drawers
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 1000;
+  animation: fadeIn 180ms ease-out;
+}
+
+.modal-card,
+.modal-content {
+  background: var(--bg-surface-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-xl);
+  animation: slideUp 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-body,
+.modal-content > form {
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.modal-footer {
+  padding: 1.15rem 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  background-color: color-mix(in srgb, var(--muted) 30%, transparent);
+}
+
+/* ==========================================================================
+   Skeleton Loaders & Animations
+   ========================================================================== */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-elevated) 25%,
+    var(--bg-surface-hover) 50%,
+    var(--bg-surface-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: var(--radius-md);
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--border-medium);
+  border-top-color: var(--foreground);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
